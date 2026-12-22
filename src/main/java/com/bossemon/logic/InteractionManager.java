@@ -1,12 +1,10 @@
-package com.bossdex.logic;
+package com.bossemon.logic;
 
-import net.runelite.api.ChatMessageType;
-import net.runelite.api.Client;
-import net.runelite.api.Skill;
+import com.bossemon.model.BosseMon;
+import net.runelite.api.*;
 
 /**
  * Handles the dice roll for when catching a BossMon. Based on different character skills and fixed values from the bosses.
- *
  */
 public class InteractionManager
 {
@@ -21,7 +19,7 @@ public class InteractionManager
 	}
 
 
-	public boolean canBeCaught()
+	public boolean canBeCaught(Player player, BosseMon bosseMon)
 	{
 		// TODO: What skills should be taken into consideration?
 		// Attack, Strength, Ranged? Slayer and Prayer should be used as bonuses
@@ -31,4 +29,6 @@ public class InteractionManager
 
 		return false;
 	}
+
+//	public void calculateChance()
 }

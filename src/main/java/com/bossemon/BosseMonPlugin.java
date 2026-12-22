@@ -1,8 +1,8 @@
-package com.bossdex;
+package com.bossemon;
 
-import com.bossdex.config.BossDexConfig;
-import com.bossdex.logic.InteractionManager;
-import com.bossdex.overlay.BossDexOverlay;
+import com.bossemon.config.BosseMonConfig;
+import com.bossemon.logic.InteractionManager;
+import com.bossemon.overlay.BosseMonOverlay;
 import com.google.inject.Provides;
 
 import javax.inject.Inject;
@@ -19,21 +19,21 @@ import net.runelite.client.ui.overlay.OverlayManager;
 
 @Slf4j
 @PluginDescriptor(
-		name = "BossDex"
+		name = "BosseMon"
 )
-public class BossDexPlugin extends Plugin
+public class BosseMonPlugin extends Plugin
 {
 	@Inject
 	private Client client;
 
 	@Inject
-	private BossDexConfig bossDexConfig;
+	private BosseMonConfig bosseMonConfig;
 
 	@Inject
 	private OverlayManager overlayManager;
 
 	@Inject
-	private BossDexOverlay bossDexOverlay;
+	private BosseMonOverlay bosseMonOverlay;
 
 	// TODO: use this for persisting data in the database.
 	private long accountHash;
@@ -58,9 +58,12 @@ public class BossDexPlugin extends Plugin
 	{
 		if (gameStateChanged.getGameState() == GameState.LOGGED_IN)
 		{
-			client.addChatMessage(ChatMessageType.GAMEMESSAGE, "", "BossDex says " + bossDexConfig.greeting(), null);
+			client.addChatMessage(ChatMessageType.GAMEMESSAGE, "", "BossDex says " + bosseMonConfig.greeting(), null);
 			this.accountHash = client.getAccountHash();
 			this.interactionManager = new InteractionManager(client);
+			ItemContainer k = client.getItemContainer(InventoryID.EQUIPMENT.getId());
+			client.addChatMessage(ChatMessageType.GAMEMESSAGE, "", "You are wielding: " + k.getItem(0), null);
+//			client.addChatMessage(ChatMessageType.GAMEMESSAGE, "", "You are wielding: dickos", null);
 		}
 	}
 
@@ -72,14 +75,15 @@ public class BossDexPlugin extends Plugin
 		NPC actorNpc = (NPC) actorDeath.getActor();
 		client.addChatMessage(ChatMessageType.GAMEMESSAGE, "", actorNpc.getId() + " died peacefully", null);
 
-		// TODO: remove.
-		interactionManager.canBeCaught();
-
+		// TODO: This needs to be either from the player or the player's party!
+		String killer = actorNpc.getInteracting().getName();
+		client.addChatMessage(ChatMessageType.GAMEMESSAGE, "", actorNpc.getId() + " died peacefully by " + killer, null);
 	}
 
+
 	@Provides
-	BossDexConfig provideBossDexConfig(ConfigManager configManager)
+	BosseMonConfig provideBossDexConfig(ConfigManager configManager)
 	{
-		return configManager.getConfig(BossDexConfig.class);
+		return configManager.getConfig(BosseMonConfig.class);
 	}
 }

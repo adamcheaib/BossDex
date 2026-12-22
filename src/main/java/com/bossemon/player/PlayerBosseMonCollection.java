@@ -1,4 +1,4 @@
-package com.bossdex.player;
+package com.bossemon.player;
 
 import net.runelite.api.Client;
 
@@ -9,7 +9,7 @@ import javax.inject.Inject;
 /**
 * Used for managing the player collection with a connection to an external database.
 *  */
-public class PlayerBossMonCollection
+public class PlayerBosseMonCollection
 {
 	@Inject
 	Client client;

@@ -1,13 +1,13 @@
-package com.bossdex;
+package com.bossemon;
 
 import net.runelite.client.RuneLite;
 import net.runelite.client.externalplugins.ExternalPluginManager;
 
-public class BossDexPluginTest
+public class BosseMonPluginTest
 {
 	public static void main(String[] args) throws Exception
 	{
-		ExternalPluginManager.loadBuiltin(BossDexPlugin.class);
+		ExternalPluginManager.loadBuiltin(BosseMonPlugin.class);
 		RuneLite.main(args);
 	}
 }

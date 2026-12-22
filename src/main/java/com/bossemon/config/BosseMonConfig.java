@@ -1,11 +1,11 @@
-package com.bossdex.config;
+package com.bossemon.config;
 
 import net.runelite.client.config.Config;
 import net.runelite.client.config.ConfigGroup;
 import net.runelite.client.config.ConfigItem;
 
-@ConfigGroup("BossDex")
-public interface BossDexConfig extends Config
+@ConfigGroup("BosseMon")
+public interface BosseMonConfig extends Config
 {
 	@ConfigItem(
 			keyName = "greeting",
