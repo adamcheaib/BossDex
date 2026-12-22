@@ -1,21 +1,18 @@
 package com.bossemon.player;
 
-public enum AttackStyles
+public enum BosseMonAttackStyle
 {
 	STAB("Melee"),
 	SLASH("Melee"),
 	CRUSH("Melee"),
 	DARTS("Ranged"),
 	ARROWS("Ranged"),
-	BOLTS("Ranged"),
-	AIR("Magic"),
-	FIRE("Magic"),
-	WATER("Magic"),
-	EARTH("Magic");
+	RANGED("Ranged"),
+	MAGIC("Magic");
 
 	private String category;
 
-	AttackStyles(String category)
+	BosseMonAttackStyle(String category)
 	{
 		this.category = category;
 	}

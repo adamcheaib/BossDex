@@ -13,6 +13,7 @@ import net.runelite.api.events.ActorDeath;
 import net.runelite.api.events.GameStateChanged;
 import net.runelite.client.config.ConfigManager;
 import net.runelite.client.eventbus.Subscribe;
+import net.runelite.client.game.ItemManager;
 import net.runelite.client.plugins.Plugin;
 import net.runelite.client.plugins.PluginDescriptor;
 import net.runelite.client.ui.overlay.OverlayManager;
@@ -23,12 +24,14 @@ import net.runelite.client.ui.overlay.OverlayManager;
 )
 public class BosseMonPlugin extends Plugin
 {
-	// Test
 	@Inject
 	private Client client;
 
 	@Inject
 	private BosseMonConfig bosseMonConfig;
+
+	@Inject
+	private ItemManager itemManager;
 
 	@Inject
 	private OverlayManager overlayManager;
@@ -61,9 +64,7 @@ public class BosseMonPlugin extends Plugin
 		{
 			client.addChatMessage(ChatMessageType.GAMEMESSAGE, "", "BossDex says " + bosseMonConfig.greeting(), null);
 			this.accountHash = client.getAccountHash();
-			this.interactionManager = new InteractionManager(client);
-			ItemContainer k = client.getItemContainer(InventoryID.EQUIPMENT.getId());
-			client.addChatMessage(ChatMessageType.GAMEMESSAGE, "", "You are wielding: " + k.getItem(0), null);
+			this.interactionManager = new InteractionManager(client, itemManager);
 //			client.addChatMessage(ChatMessageType.GAMEMESSAGE, "", "You are wielding: dickos", null);
 		}
 	}
@@ -72,13 +73,25 @@ public class BosseMonPlugin extends Plugin
 	@Subscribe
 	public void onActorDeath(ActorDeath actorDeath)
 	{
-		client.addChatMessage(ChatMessageType.GAMEMESSAGE, "", actorDeath.getActor().getName() + " died peacefully", null);
-		NPC actorNpc = (NPC) actorDeath.getActor();
-		client.addChatMessage(ChatMessageType.GAMEMESSAGE, "", actorNpc.getId() + " died peacefully", null);
 
-		// TODO: This needs to be either from the player or the player's party!
-		String killer = actorNpc.getInteracting().getName();
-		client.addChatMessage(ChatMessageType.GAMEMESSAGE, "", actorNpc.getId() + " died peacefully by " + killer, null);
+		NPC actorNpc = (NPC) actorDeath.getActor();
+		boolean theKilla = actorNpc.getInteracting() == client.getLocalPlayer();
+
+		// TODO: Ensures that this only triggers if it is the player themselves that kill the mob.
+		// TODO: Needs to be implemented so that it is the player themselves or a party member!
+		if (theKilla)
+		{
+			client.addChatMessage(ChatMessageType.GAMEMESSAGE, "", "You are da killa!", null);
+			client.addChatMessage(ChatMessageType.GAMEMESSAGE, "", actorDeath.getActor().getName() + " died peacefully", null);
+			client.addChatMessage(ChatMessageType.GAMEMESSAGE, "", actorNpc.getId() + " died peacefully", null);
+
+			String killer = actorNpc.getInteracting().getName();
+			client.addChatMessage(ChatMessageType.GAMEMESSAGE, "", actorNpc.getId() + " died peacefully by " + killer, null);
+
+
+		}
+
+		interactionManager.catchBosseMon();
 	}
 
 
