@@ -23,6 +23,7 @@ import net.runelite.client.ui.overlay.OverlayManager;
 )
 public class BosseMonPlugin extends Plugin
 {
+	// Test
 	@Inject
 	private Client client;
 
