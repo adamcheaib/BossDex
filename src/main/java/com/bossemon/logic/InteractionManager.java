@@ -1,15 +1,13 @@
 package com.bossemon.logic;
 
+import com.bossemon.config.BosseMonAttackStyles;
 import com.bossemon.model.BosseMon;
-import com.bossemon.player.BosseMonAttackStyle;
 import lombok.extern.slf4j.Slf4j;
 import net.runelite.api.*;
 import net.runelite.client.game.ItemEquipmentStats;
 import net.runelite.client.game.ItemManager;
 import net.runelite.client.game.ItemStats;
 
-import java.util.ArrayList;
-import java.util.Collections;
 import java.util.HashMap;
 
 /**
@@ -33,7 +31,7 @@ public class InteractionManager
 	}
 
 
-	public boolean canBeCaught(Player player, BosseMon bosseMon)
+	public boolean canBeCaught(Player player, BosseMon BosseMon)
 	{
 		// TODO: What skills should be taken into consideration?
 		// Attack, Strength, Ranged? Slayer and Prayer should be used as bonuses
@@ -47,7 +45,7 @@ public class InteractionManager
 	public void catchBosseMon()
 	{
 		Item equippedMainHand = getEquippedWeapon();
-		BosseMonAttackStyle attackType = identifyWeaponType();
+		BosseMonAttackStyles attackType = getMainWeaponAttackStyle();
 	}
 
 	private Item getEquippedWeapon()
@@ -67,7 +65,7 @@ public class InteractionManager
 	}
 
 	// Depending on the weapon equipped and used, the chance to catch increases or decreases.
-	private BosseMonAttackStyle identifyWeaponType()
+	private BosseMonAttackStyles getMainWeaponAttackStyle()
 	{
 		Item equippedMainHand = getEquippedWeapon();
 
@@ -77,7 +75,7 @@ public class InteractionManager
 		{
 			ItemStats itemStats = itemManager.getItemStats(equippedMainHand.getId());
 			ItemEquipmentStats equipmentStats = itemStats.getEquipment();
-			HashMap<BosseMonAttackStyle, Integer> weaponAttackStats = new HashMap<>();
+			HashMap<BosseMonAttackStyles, Integer> weaponAttackStats = new HashMap<>();
 
 			int crushPwr = equipmentStats.getAcrush();
 			int magicPwr = equipmentStats.getAmagic();
@@ -85,15 +83,15 @@ public class InteractionManager
 			int slashPwr = equipmentStats.getAslash();
 			int stabPwr = equipmentStats.getAstab();
 
-			weaponAttackStats.put(BosseMonAttackStyle.CRUSH, crushPwr);
-			weaponAttackStats.put(BosseMonAttackStyle.MAGIC, magicPwr);
-			weaponAttackStats.put(BosseMonAttackStyle.RANGED, rangePwr);
-			weaponAttackStats.put(BosseMonAttackStyle.SLASH, slashPwr);
-			weaponAttackStats.put(BosseMonAttackStyle.STAB, stabPwr);
+			weaponAttackStats.put(BosseMonAttackStyles.CRUSH, crushPwr);
+			weaponAttackStats.put(BosseMonAttackStyles.MAGIC, magicPwr);
+			weaponAttackStats.put(BosseMonAttackStyles.RANGED, rangePwr);
+			weaponAttackStats.put(BosseMonAttackStyles.SLASH, slashPwr);
+			weaponAttackStats.put(BosseMonAttackStyles.STAB, stabPwr);
 
-			BosseMonAttackStyle highestStat = BosseMonAttackStyle.CRUSH;
+			BosseMonAttackStyles highestStat = BosseMonAttackStyles.CRUSH;
 
-			for (BosseMonAttackStyle attackStyle : weaponAttackStats.keySet())
+			for (BosseMonAttackStyles attackStyle : weaponAttackStats.keySet())
 			{
 				if (weaponAttackStats.get(attackStyle) > weaponAttackStats.get(highestStat)) highestStat = attackStyle;
 			}
@@ -105,7 +103,7 @@ public class InteractionManager
 		}
 	}
 
-	private double calculateChanceToCatch(BosseMon bosseMon, BosseMonAttackStyle attackStyle)
+	private double calculateChanceToCatch(BosseMon bosseMonster, BosseMonAttackStyles attackStyle)
 	{
 		return 0;
 	}

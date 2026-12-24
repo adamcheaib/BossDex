@@ -3,6 +3,8 @@ package com.bossemon;
 import com.bossemon.config.BosseMonConfig;
 import com.bossemon.logic.InteractionManager;
 import com.bossemon.overlay.BosseMonOverlay;
+import com.bossemon.service.BossemonService;
+import com.bossemon.service.PlayerCollectionService;
 import com.google.inject.Provides;
 
 import javax.inject.Inject;
@@ -39,7 +41,13 @@ public class BosseMonPlugin extends Plugin
 	@Inject
 	private BosseMonOverlay bosseMonOverlay;
 
-	// TODO: use this for persisting data in the database.
+	@Inject
+	private BossemonService bossemonService;
+
+	@Inject
+	PlayerCollectionService playerCollectionService;
+
+	// TODO: use this for persisting data in the database/JSON file.
 	private long accountHash;
 
 	private InteractionManager interactionManager;
@@ -49,6 +57,10 @@ public class BosseMonPlugin extends Plugin
 	{
 		// TODO: fetch collected monsters here. If it fails, run from a local file. <-- double check if needed.
 		log.debug("Example started!");
+		bossemonService.populate();
+		String username = client.getLocalPlayer().getName();
+		playerCollectionService.populate(String.valueOf(accountHash), username);
+
 	}
 
 	@Override
@@ -65,7 +77,7 @@ public class BosseMonPlugin extends Plugin
 			client.addChatMessage(ChatMessageType.GAMEMESSAGE, "", "BossDex says " + bosseMonConfig.greeting(), null);
 			this.accountHash = client.getAccountHash();
 			this.interactionManager = new InteractionManager(client, itemManager);
-//			client.addChatMessage(ChatMessageType.GAMEMESSAGE, "", "You are wielding: dickos", null);
+			log.debug("Account hash: " + accountHash);
 		}
 	}
 
